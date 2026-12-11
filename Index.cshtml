@@ -1,0 +1,26 @@
+@page
+@model SecureNotes.NotesModel
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Notes</title></head>
+<body>
+    <h1>Secure Notes</h1>
+    <p>Logged in as @User.Identity?.Name</p>
+    <form method="post">
+        <label asp-for="strNote">Enter a note (250 characters maximum)</label><br>
+        <textarea asp-for="strNote" rows="4" cols="40" maxlength="250" required></textarea><br>
+        <button type="submit">Save note</button>
+    </form>
+    <p role="alert">@Model.strError</p>
+    <h2>Your notes</h2>
+    <ul>
+        @for (int iLoop = 0; iLoop < Model.strNotes.Count; iLoop++)
+        {
+            <li>@Model.strNotes[iLoop]</li>
+        }
+    </ul>
+    <form method="post" asp-page-handler="Logout">
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>

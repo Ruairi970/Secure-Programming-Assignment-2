@@ -1,0 +1,18 @@
+@page
+@model SecureNotes.LoginModel
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Login</title></head>
+<body>
+    <h1>Secure Notes</h1>
+    <h2>Login</h2>
+    <form method="post">
+        <p><label asp-for="strUsername">Username</label><br>
+        <input asp-for="strUsername" autocomplete="username" required maxlength="50"></p>
+        <p><label asp-for="strPassword">Password</label><br>
+        <input asp-for="strPassword" type="password" autocomplete="current-password" required maxlength="128"></p>
+        <button type="submit">Log in</button>
+    </form>
+    <p role="alert">@Model.strError</p>
+</body>
+</html>
