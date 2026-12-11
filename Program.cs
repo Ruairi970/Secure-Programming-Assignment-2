@@ -15,7 +15,19 @@ namespace SecureNotes
 
             Database.Initialize();
             WebApplication app = builder.Build();
-            app.UseHttpsRedirection();
+            if (app.Configuration.GetValue<bool>("Hosting:HttpsTerminatedAtProxy"))
+            {
+                // Enable only when all requests arrive through an HTTPS-only ingress.
+                app.Use((context, next) =>
+                {
+                    context.Request.Scheme = "https";
+                    return next(context);
+                });
+            }
+            else
+            {
+                app.UseHttpsRedirection();
+            }
             app.UseAuthentication();
             app.UseAuthorization();
             app.MapRazorPages();
