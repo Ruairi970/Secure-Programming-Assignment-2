@@ -1,4 +1,4 @@
-# Secure Notes
+# Secure Programming Assignment 2
 Local classroom demo only. Requires .NET 8 SDK and NuGet access.
 
 Run from this folder:
