@@ -1,0 +1,26 @@
+@page
+@model NotesModel
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Notes</title></head>
+<body>
+    <h1>Secure Notes</h1>
+    <p>Logged in as @User.Identity?.Name</p>
+    <form method="post">
+        <label asp-for="Note">Enter a note (250 characters maximum)</label><br>
+        <textarea asp-for="Note" rows="4" cols="40" maxlength="250" required></textarea><br>
+        <button type="submit">Save note</button>
+    </form>
+    <p role="alert">@Model.Error</p>
+    <h2>Your notes</h2>
+    <ul>
+        @foreach (var note in Model.Notes)
+        {
+            <li>@note</li>
+        }
+    </ul>
+    <form method="post" asp-page-handler="Logout">
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>
